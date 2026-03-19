@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply text-[#2F2D2D];
+    }
+    button {
+        @apply text-[#F5F5F5];
+    }
+}
+
+.rte-content ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+.rte-content ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+.rte-content h1 { font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem; }
+.rte-content h2 { font-size: 1.25rem; font-weight: bold; margin-bottom: 0.4rem; }
+.rte-content p { margin-bottom: 0.5rem; }
+.rte-content blockquote { border-left: 4px solid #7a8d75; padding-left: 1rem; font-style: italic; margin: 1rem 0; }
