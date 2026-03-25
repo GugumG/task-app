@@ -11,7 +11,7 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
 
 export default function Dashboard({ auth, myTasks, teamTasks, completedTasks, allUsers, meetingNotes }) {
-    const { user } = auth;
+    const user = auth?.user;
     const [activeTab, setActiveTab] = useState('my');
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -133,8 +133,8 @@ export default function Dashboard({ auth, myTasks, teamTasks, completedTasks, al
     );
 
     const TaskCard = ({ task }) => {
-        const pivot = task.users?.find(u => u.id === user.id)?.pivot || null;
-        const isOwner = pivot?.role === 'owner' || user.role === 'admin';
+        const pivot = task.users?.find(u => u.id === user?.id)?.pivot || null;
+        const isOwner = pivot?.role === 'owner' || user?.role === 'admin';
         const isEditor = pivot?.role === 'editor';
         const isAssigned = pivot !== null;
         const canUpdateStatus = isOwner || isEditor || isAssigned;
@@ -290,7 +290,7 @@ export default function Dashboard({ auth, myTasks, teamTasks, completedTasks, al
                                 <div className="flex items-center text-xs text-indigo-500 font-bold">
                                     <img src="/assets/calendar.png" alt="" className='w-5 h-5 object-contain' /> &nbsp; {note.date}
                                 </div>
-                                {(note.user_id === user.id || user.role === 'admin') && (
+                                {(note.user_id === user?.id || user?.role === 'admin') && (
                                     <div className="flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                         <button onClick={() => openNoteModal(note)} className="text-indigo-400 hover:text-indigo-600"><img src="/assets/pencil.png" alt="" className='w-5 h-5 object-contain' /></button>
                                         <button onClick={() => { if (confirm('Delete note?')) router.delete(route('meeting-notes.destroy', note.id)) }} className="text-rose-400 hover:text-rose-600"><img src="/assets/delete.png" alt="" className='w-5 h-5 object-contain' /></button>
@@ -353,7 +353,7 @@ export default function Dashboard({ auth, myTasks, teamTasks, completedTasks, al
                             <div className="flex space-x-8 border-b border-gray-100">
                                 {[
                                     { id: 'my', label: 'My Tasks' },
-                                    { id: 'team', label: 'Team Tasks', hide: user.role === 'member' },
+                                    { id: 'team', label: 'Team Tasks', hide: user?.role === 'member' },
                                     { id: 'completed', label: 'Completed' },
                                     { id: 'calendar', label: 'Calendar' },
                                     { id: 'notes', label: 'Notes' },
@@ -409,7 +409,7 @@ export default function Dashboard({ auth, myTasks, teamTasks, completedTasks, al
                                     { label: 'New Task', icon: '➕', onClick: openCreateModal },
                                     { label: 'New Note', icon: '📝', onClick: () => openNoteModal() },
                                     { label: 'Profile', icon: '👤', onClick: () => router.get(route('profile.edit')) },
-                                    { label: 'Users', icon: '👥', onClick: () => router.get(route('users.index')), hide: user.role !== 'admin' },
+                                    { label: 'Users', icon: '👥', onClick: () => router.get(route('users.index')), hide: user?.role !== 'admin' },
                                 ].filter(a => !a.hide).map((action, i) => (
                                     <button
                                         key={i}
@@ -475,11 +475,11 @@ export default function Dashboard({ auth, myTasks, teamTasks, completedTasks, al
                                 </select>
                             </div>
                         </div>
-                        {(user.role === 'admin' || user.role === 'manager') && (
+                        {(user?.role === 'admin' || user?.role === 'manager') && (
                             <div>
                                 <InputLabel value="Collaborators" />
                                 <div className="mt-3 grid grid-cols-1 gap-2 max-h-48 overflow-y-auto p-2 border border-gray-100 rounded-xl">
-                                    {allUsers?.filter(u => u.id !== user.id).map(u => (
+                                    {allUsers?.filter(u => u.id !== user?.id).map(u => (
                                         <div key={u.id} className="flex items-center justify-between p-2 hover:bg-gray-50 rounded-lg">
                                             <div className="flex items-center space-x-3">
                                                 <input type="checkbox" checked={taskData.members.some(m => m.id === u.id)} onChange={(e) => {
@@ -710,7 +710,7 @@ export default function Dashboard({ auth, myTasks, teamTasks, completedTasks, al
                                 </p>
                             </div>
                             <div className="flex space-x-2">
-                                {(viewingNote.user_id === user.id || user.role === 'admin') && (
+                                {(viewingNote.user_id === user?.id || user?.role === 'admin') && (
                                     <button 
                                         onClick={() => { setIsViewNoteModalOpen(false); openNoteModal(viewingNote); }}
                                         className="p-2 bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-100 transition-all"

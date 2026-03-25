@@ -6,7 +6,8 @@ import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 export default function AuthenticatedLayout({ header, children }) {
-    const user = usePage().props.auth.user;
+    const auth = usePage().props.auth;
+    const user = auth?.user;
     const [showingNavigationDropdown, setShowingNavigationDropdown] = useState(false);
 
     return (
@@ -35,7 +36,7 @@ export default function AuthenticatedLayout({ header, children }) {
                             <span className="font-medium text-sm">Dashboard</span>
                         </Link>
 
-                        {user.role === 'admin' && (
+                        {user?.role === 'admin' && (
                             <Link
                                 href={route('users.index')}
                                 className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-300 ${route().current('users.index')
@@ -68,11 +69,11 @@ export default function AuthenticatedLayout({ header, children }) {
                                 <Dropdown.Trigger>
                                     <button className="flex items-center space-x-3 focus:outline-none">
                                         <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 font-bold border border-gray-200">
-                                            {user.name.charAt(0)}
+                                            {user?.name?.charAt(0) || '?'}
                                         </div>
                                         <div className="text-left hidden md:block">
-                                            <p className="text-sm font-bold text-custom-dark leading-none">{user.name}</p>
-                                            <p className="text-[10px] text-gray-400 uppercase font-bold mt-1 tracking-wider">{user.role}</p>
+                                            <p className="text-sm font-bold text-custom-dark leading-none">{user?.name || 'User'}</p>
+                                            <p className="text-[10px] text-gray-400 uppercase font-bold mt-1 tracking-wider">{user?.role || 'Guest'}</p>
                                         </div>
                                         <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                                     </button>
